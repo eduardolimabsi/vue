@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eduardo Lima de Oliveira - Portfólio</title>
+    <!-- google fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="hero">
+            <div class="profile-container">
+                <!-- foto -->
+                <img :src="profile.image" :alt="profile.name" class="profile-pic">
+            </div>
+            <h1>{{ profile.name }}</h1>
+            <h2>{{ profile.role }}</h2>
+        </header>
+
+        <main class="content">
+            <section class="card">
+                <h3>Sobre Mim</h3>
+                <p>Olá! Meu nome é <strong>{{ profile.name }}</strong> e atuo na área de tecnologia. Atualmente sou <em>{{ profile.currentStudy }}</em>.</p>
+                <p>Sou {{ profile.role }}, focado em criar e melhorar a experiência dos usuários. Trabalho ativamente com desenvolvimento de sites desde {{ profile.experienceSince }}.</p>
+            </section>
+
+            <section class="card">
+                <h3>Formação Acadêmica</h3>
+                <ul class="list">
+                    <li v-for="(edu, index) in education" :key="index">
+                        <strong>{{ edu.course }}</strong><br>
+                        <span>{{ edu.institution }}</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h3>Minha Empresa</h3>
+                <div class="company-info">
+                    <p>Conheça o meu trabalho e a minha empresa de desenvolvimento de sites:</p>
+                    <a :href="company.url" target="_blank" class="btn">{{ company.name }}</a>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 - {{ profile.name }}</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
